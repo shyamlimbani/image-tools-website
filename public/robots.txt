@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Disallow API endpoints
+Disallow: /api/
+
+# Disallow upload and converted directories
+Disallow: /uploads/
+Disallow: /converted/
+
+# Sitemap
+Sitemap: https://yoursite.com/sitemap.xml
+

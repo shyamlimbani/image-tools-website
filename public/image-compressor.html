@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compress images online for free. Reduce file size without losing quality. Support for JPG, PNG, and WebP. No signup required.">
+    <meta name="keywords" content="image compressor, compress images, reduce image size, image optimizer, free image compression">
+    <meta name="author" content="Image Tools">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yoursite.com/image-compressor">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yoursite.com/image-compressor">
+    <meta property="og:title" content="Free Image Compressor - Reduce Image File Size Online">
+    <meta property="og:description" content="Compress images online for free. Reduce file size without losing quality.">
+    
+    <title>Free Image Compressor - Reduce Image File Size Online | ImageTools</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-white text-gray-900">
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="text-2xl font-bold text-blue-600">ImageTools</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="/about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="/contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Image Compressor</h1>
+            <p class="text-xl text-gray-600">Reduce your image file size without significant quality loss. Free, fast, and secure.</p>
+        </div>
+
+        <div class="bg-white border-2 border-dashed border-gray-300 rounded-lg p-8 mb-12">
+            <div id="drop-zone" class="drop-zone text-center cursor-pointer">
+                <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden">
+                <div class="py-8">
+                    <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <p class="text-lg font-medium text-gray-700 mb-2">Drag & drop your image here</p>
+                    <p class="text-sm text-gray-500 mb-4">or click to browse</p>
+                    <p class="text-xs text-gray-400">Maximum file size: 10MB (JPG, PNG, WebP)</p>
+                </div>
+            </div>
+            
+            <div id="file-info" class="hidden mb-4">
+                <p class="text-sm text-gray-600"><span class="font-medium">File:</span> <span id="file-name"></span></p>
+                <p class="text-sm text-gray-600"><span class="font-medium">Size:</span> <span id="file-size"></span></p>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Compression Quality</label>
+                <input type="range" id="quality-slider" min="50" max="95" value="80" class="w-full">
+                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                    <span>Smaller Size</span>
+                    <span id="quality-value" class="font-medium text-gray-700">80%</span>
+                    <span>Better Quality</span>
+                </div>
+            </div>
+
+            <div id="error-message" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4"></div>
+            <div id="success-message" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded mb-4"></div>
+
+            <div id="loading" class="hidden mb-4">
+                <div class="spinner"></div>
+                <p class="text-center text-gray-600 mt-4">Compressing your image...</p>
+            </div>
+
+            <div id="compression-stats" class="hidden mb-4 p-4 bg-blue-50 rounded-lg">
+                <p class="text-sm text-gray-700"><span class="font-medium">Original Size:</span> <span id="original-size"></span></p>
+                <p class="text-sm text-gray-700"><span class="font-medium">Compressed Size:</span> <span id="compressed-size"></span></p>
+                <p class="text-sm text-green-700 font-medium"><span class="font-medium">Space Saved:</span> <span id="savings"></span></p>
+            </div>
+
+            <div class="text-center">
+                <button id="upload-btn" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+                    Compress Image
+                </button>
+                <a id="download-btn" href="#" download class="hidden bg-green-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-green-700 inline-block ml-4">
+                    Download Compressed
+                </a>
+            </div>
+        </div>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">How It Works</h2>
+            <div class="prose max-w-none">
+                <p class="text-gray-700 mb-4">
+                    Compressing images is essential for web performance and storage efficiency. Our tool makes it easy:
+                </p>
+                <ol class="list-decimal list-inside space-y-3 text-gray-700 mb-6">
+                    <li><strong>Upload Your Image:</strong> Select your JPG, PNG, or WebP image file (up to 10MB).</li>
+                    <li><strong>Choose Quality:</strong> Adjust the compression quality slider to balance file size and image quality.</li>
+                    <li><strong>Compress:</strong> Click "Compress Image" and our server optimizes your image using advanced algorithms.</li>
+                    <li><strong>Download:</strong> View compression statistics and download your optimized image.</li>
+                </ol>
+                <p class="text-gray-700">
+                    The compression process typically reduces file size by 30-70% while maintaining excellent visual quality. All files are automatically deleted after 10 minutes.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Benefits of Image Compression</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Faster Website Loading</h3>
+                    <p class="text-gray-700">Compressed images load faster, improving user experience and reducing bounce rates. Google also favors faster-loading websites in search rankings.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Save Bandwidth</h3>
+                    <p class="text-gray-700">Smaller images consume less bandwidth, saving costs and improving performance, especially on mobile networks.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Storage Efficiency</h3>
+                    <p class="text-gray-700">Compressed images take up less storage space, allowing you to store more images without upgrading your storage plan.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Better SEO Performance</h3>
+                    <p class="text-gray-700">Faster-loading images contribute to better Core Web Vitals scores, which directly impact your search engine rankings.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+            <div class="space-y-6">
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Is image compression free?</h3>
+                    <p class="text-gray-700">Yes, our image compressor is completely free. No registration, no limits, no hidden fees.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Will compression reduce image quality?</h3>
+                    <p class="text-gray-700">Compression may slightly reduce quality, but our tool uses smart algorithms to minimize visible quality loss. You can adjust the quality slider to find the perfect balance between file size and quality.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">What image formats are supported?</h3>
+                    <p class="text-gray-700">We support JPG, PNG, and WebP formats. Each format is compressed using format-specific optimization techniques.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">How much can I reduce file size?</h3>
+                    <p class="text-gray-700">Typical compression reduces file size by 30-70%, depending on the original image and quality settings. Some images can be compressed even more without noticeable quality loss.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Are my images safe?</h3>
+                    <p class="text-gray-700">Absolutely. All uploaded and compressed files are automatically deleted after 10 minutes. We never store or share your images.</p>
+                </div>
+                <div class="pb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Can I compress multiple images?</h3>
+                    <p class="text-gray-700">Currently, we process one image at a time to ensure optimal quality. You can compress multiple images by uploading them sequentially.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Related Tools</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="/jpg-to-png" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition">
+                    <h3 class="font-semibold text-gray-900 mb-2">JPG to PNG Converter</h3>
+                    <p class="text-sm text-gray-600">Convert JPG images to PNG format</p>
+                </a>
+                <a href="/png-to-jpg" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition">
+                    <h3 class="font-semibold text-gray-900 mb-2">PNG to JPG Converter</h3>
+                    <p class="text-sm text-gray-600">Convert PNG images to JPG format</p>
+                </a>
+                <a href="/image-resizer" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition">
+                    <h3 class="font-semibold text-gray-900 mb-2">Image Resizer</h3>
+                    <p class="text-sm text-gray-600">Resize images to any dimensions</p>
+                </a>
+                <a href="/jpg-to-webp" class="block bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition">
+                    <h3 class="font-semibold text-gray-900 mb-2">JPG to WebP Converter</h3>
+                    <p class="text-sm text-gray-600">Convert to modern WebP format</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white text-lg font-semibold mb-4">ImageTools</h3>
+                    <p class="text-sm">Free online image conversion and optimization tools.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Tools</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/jpg-to-png" class="hover:text-white">JPG to PNG</a></li>
+                        <li><a href="/png-to-jpg" class="hover:text-white">PNG to JPG</a></li>
+                        <li><a href="/image-compressor" class="hover:text-white">Image Compressor</a></li>
+                        <li><a href="/image-resizer" class="hover:text-white">Image Resizer</a></li>
+                        <li><a href="/jpg-to-webp" class="hover:text-white">JPG to WebP</a></li>
+                        <li><a href="/jpg-to-svg" class="hover:text-white">JPG to SVG</a></li>
+                        <li><a href="/png-to-svg" class="hover:text-white">PNG to SVG</a></li>
+                        <li><a href="/webp-to-png" class="hover:text-white">WebP to PNG</a></li>
+                        <li><a href="/heic-to-jpg" class="hover:text-white">HEIC to JPG</a></li>
+                        <li><a href="/jpg-to-heic" class="hover:text-white">JPG to HEIC</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/about" class="hover:text-white">About Us</a></li>
+                        <li><a href="/contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/privacy-policy" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="/terms-and-conditions" class="hover:text-white">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2024 ImageTools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('file-input');
+            const uploadBtn = document.getElementById('upload-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const qualitySlider = document.getElementById('quality-slider');
+            const qualityValue = document.getElementById('quality-value');
+            const compressionStats = document.getElementById('compression-stats');
+
+            qualitySlider.addEventListener('input', (e) => {
+                qualityValue.textContent = e.target.value + '%';
+            });
+
+            setupDragAndDrop(dropZone, fileInput);
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+
+            uploadBtn.addEventListener('click', async () => {
+                if (!fileInput.files[0]) {
+                    showError('Please select a file first');
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('image', fileInput.files[0]);
+                formData.append('quality', qualitySlider.value);
+
+                setLoading(true);
+                downloadBtn.classList.add('hidden');
+                compressionStats.classList.add('hidden');
+
+                try {
+                    const response = await fetch('/api/compress', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        downloadBtn.href = data.downloadUrl;
+                        downloadBtn.download = data.filename;
+                        downloadBtn.classList.remove('hidden');
+                        
+                        document.getElementById('original-size').textContent = formatFileSize(data.originalSize);
+                        document.getElementById('compressed-size').textContent = formatFileSize(data.compressedSize);
+                        document.getElementById('savings').textContent = data.savings + '%';
+                        compressionStats.classList.remove('hidden');
+                        
+                        showSuccess('Compression successful! File size reduced by ' + data.savings + '%.');
+                    } else {
+                        showError(data.error || 'Compression failed');
+                    }
+                } catch (error) {
+                    showError('An error occurred. Please try again.');
+                } finally {
+                    setLoading(false);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
